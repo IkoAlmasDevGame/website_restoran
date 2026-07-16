@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SteakHouse Prime | Premium Wagyu & Fine Dining</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'prime-black': '#0a0a0a',
+                        'prime-dark': '#1a1a1a',
+                        'prime-gold': '#d4af37',
+                        'prime-gold-dark': '#aa8c2c',
+                        'prime-light': '#e5e5e5',
+                    },
+                    fontFamily: {
+                        'serif': ['"Playfair Display"', 'serif'],
+                        'body': ['"Lora"', 'serif'],
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "linear-gradient(to bottom, rgba(10, 10, 10, 0.4), rgba(10, 10, 10, 0.9)), url('https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?q=80&w=2000&auto=format&fit=crop')",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles for Form Inputs and Scrollbar */
+        :root {
+            color-scheme: dark;
+        }
+        
+        body {
+            background-color: #0a0a0a;
+            color: #e5e5e5;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4af37;
+        }
+
+        /* Menu Dots Leader */
+        .menu-leader {
+            flex-grow: 1;
+            border-bottom: 1px dotted #555;
+            margin: 0 15px;
+            position: relative;
+            top: -6px;
+        }
+
+        /* Gold Gradient Text */
+        .text-gradient-gold {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Input styling overrides */
+        input[type="date"]::-webkit-calendar-picker-indicator,
+        input[type="time"]::-webkit-calendar-picker-indicator {
+            filter: invert(1) sepia(1) saturate(5) hue-rotate(5deg) brightness(0.8) contrast(1.2);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="font-body antialiased selection:bg-prime-gold selection:text-prime-black flex flex-col min-h-screen">
+
+    <nav class="fixed w-full z-50 bg-prime-black/90 backdrop-blur-md border-b border-prime-gold/20 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="font-serif text-2xl tracking-wider text-prime-gold font-bold">
+                        STEAKHOUSE <span class="font-light italic">Prime</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#story" class="text-prime-light hover:text-prime-gold transition duration-300 text-sm uppercase tracking-widest">Kisah Kami</a>
+                    <a href="#menu" class="text-prime-light hover:text-prime-gold transition duration-300 text-sm uppercase tracking-widest">Menu</a>
+                    <a href="#reservation" class="border border-prime-gold text-prime-gold hover:bg-prime-gold hover:text-prime-black transition duration-300 px-6 py-2 rounded-sm text-sm uppercase tracking-widest">Reservasi</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-prime-gold hover:text-white focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-prime-dark border-t border-prime-gold/20">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 text-center">
+                <a href="#story" class="block px-3 py-2 text-prime-light hover:text-prime-gold uppercase tracking-widest text-sm">Kisah Kami</a>
+                <a href="#menu" class="block px-3 py-2 text-prime-light hover:text-prime-gold uppercase tracking-widest text-sm">Menu</a>
+                <a href="#reservation" class="block px-3 py-2 text-prime-gold font-bold uppercase tracking-widest text-sm">Reservasi</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative bg-hero-pattern bg-cover bg-center bg-no-repeat h-screen flex items-center justify-center">
+        <!-- Decorative subtle overlay frame -->
+        <div class="absolute inset-4 sm:inset-8 border border-prime-gold/30 pointer-events-none"></div>
+        
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto mt-16">
+            <h2 class="text-prime-gold tracking-[0.2em] uppercase text-sm sm:text-base mb-4">Pengalaman Kuliner Tertinggi</h2>
+            <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-white mb-6 leading-tight drop-shadow-2xl text-gradient-gold">
+                Cita Rasa Daging Premium <br/> <span class="italic font-light">Tanpa Kompromi</span>
+            </h1>
+            <p class="text-gray-300 text-lg sm:text-xl mb-10 max-w-2xl mx-auto font-light">
+                Manjakan diri Anda dalam simfoni rasa, di mana setiap potongan daging adalah mahakarya yang disajikan dengan kesempurnaan.
+            </p>
+            <a href="#reservation" class="inline-block bg-prime-gold text-prime-black font-serif font-bold text-lg px-10 py-4 rounded-sm hover:bg-white transition duration-300 shadow-[0_0_20px_rgba(212,175,55,0.3)]">
+                Reservasi Meja
+            </a>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#story" class="text-prime-gold/70 hover:text-prime-gold">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        
+        <section id="story" class="py-24 bg-prime-black relative overflow-hidden">
+            <!-- Background Decoration -->
+            <div class="absolute top-0 right-0 w-64 h-64 bg-prime-gold/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="flex flex-col md:flex-row items-center gap-16">
+                    <div class="md:w-1/2">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1544025162-831c26027376?q=80&w=1000&auto=format&fit=crop" alt="Chef preparing Wagyu Steak" class="rounded-sm shadow-2xl grayscale hover:grayscale-0 transition duration-700">
+                            <!-- Gold frame accent -->
+                            <div class="absolute -inset-4 border border-prime-gold/40 z-[-1] translate-x-2 translate-y-2"></div>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 text-center md:text-left">
+                        <div class="flex items-center justify-center md:justify-start gap-4 mb-4">
+                            <div class="h-px w-12 bg-prime-gold"></div>
+                            <span class="text-prime-gold tracking-[0.2em] uppercase text-sm">Tradisi & Kualitas</span>
+                        </div>
+                        <h2 class="font-serif text-4xl md:text-5xl text-white mb-6">Dedikasi Pada <span class="italic text-prime-gold">Kesempurnaan</span></h2>
+                        <p class="text-gray-400 mb-6 leading-relaxed text-lg">
+                            Di SteakHouse Prime, kami percaya bahwa hidangan luar biasa dimulai dari bahan baku terbaik. Sejak awal mula, komitmen kami tidak pernah goyah: hanya menyajikan daging sapi <strong>Wagyu impor Grade A5</strong> dengan marbling sempurna.
+                        </p>
+                        <p class="text-gray-400 leading-relaxed text-lg mb-8">
+                            Setiap potongan daging dikurasi secara ketat, di-aging dengan metode dry-aged khusus kami, dan dipanggang di atas arang kayu rambutan untuk menghasilkan kerak karamelisasi yang sempurna, sambil menjaga kelembutan lumer di mulut pada bagian dalamnya. Ini bukan sekadar makan malam; ini adalah perayaan cita rasa.
+                        </p>
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Signature_of_John_Hancock.svg/1200px-Signature_of_John_Hancock.svg.png" alt="Chef Signature" class="h-12 opacity-50 mx-auto md:mx-0 filter invert">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="menu" class="py-24 bg-prime-dark relative border-y border-prime-gold/10">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <i class="fas fa-utensils text-prime-gold mb-4 text-2xl"></i>
+                    <h2 class="font-serif text-4xl md:text-5xl text-white mb-4">Menu <span class="italic text-prime-gold">Unggulan</span></h2>
+                    <p class="text-gray-400 max-w-2xl mx-auto">Kurasi hidangan mahakarya dari Executive Chef kami, dirancang untuk melengkapi pengalaman santap daging premium Anda.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-16">
+                    
+                    <!-- Appetizer -->
+                    <div>
+                        <h3 class="font-serif text-2xl text-prime-gold mb-8 border-b border-prime-gold/30 pb-2">Appetizer</h3>
+                        <div class="space-y-8">
+                            <!-- Menu Item -->
+                            <div>
+                                <div class="flex justify-between items-baseline mb-1">
+                                    <h4 class="font-serif text-xl text-white">Wagyu Beef Tartare</h4>
+                                    <div class="menu-leader"></div>
+                                    <span class="font-serif text-prime-gold text-lg">Rp 250.000</span>
+                                </div>
+                                <p class="text-gray-400 text-sm font-light">Truffle aioli, quail egg, capers, disajikan dengan artisan sourdough toast.</p>
+                            </div>
+                            <!-- Menu Item -->
+                            <div>
+                                <div class="flex justify-between items-baseline mb-1">
+                                    <h4 class="font-serif text-xl text-white">Pan-Seared Hokkaido Scallops</h4>
+                                    <div class="menu-leader"></div>
+                                    <span class="font-serif text-prime-gold text-lg">Rp 285.000</span>
+                                </div>
+                                <p class="text-gray-400 text-sm font-light">Cauliflower purée, crispy pancetta, herb oil, microgreens.</p>
+                            </div>
+                            <!-- Menu Item -->
+                            <div>
+                                <div class="flex justify-between items-baseline mb-1">
+                                    <h4 class="font-serif text-xl text-white">Bone Marrow Miso</h4>
+                                    <div class="menu-leader"></div>
+                                    <span class="font-serif text-prime-gold text-lg">Rp 220.000</span>
+                                </div>
+                                <p class="text-gray-400 text-sm font-light">Roasted bone marrow, sweet miso glaze, shimeji mushroom, brioche.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Course -->
+                    <div>
+                        <h3 class="font-serif text-2xl text-prime-gold mb-8 border-b border-prime-gold/30 pb-2">Main Course</h3>
+                        <div class="space-y-8">
+                            <!-- Menu Item -->
+                            <div>
+                                <div class="flex justify-between items-baseline mb-1">
+                                    <h4 class="font-serif text-xl text-white">Tomahawk Ribeye <span class="text-xs text-gray-500 font-sans ml-2">(1.2kg, Untuk 2 Org)</span></h4>
+                                    <div class="menu-leader"></div>
+                                    <span class="font-serif text-prime-gold text-lg">Rp 2.800.000</span>
+                                </div>
+                                <p class="text-gray-400 text-sm font-light">Australian Wagyu MB9+, dipanggang dengan teknik reverse sear, disajikan dengan 3 pilihan saus.</p>
+                            </div>
+                            <!-- Menu Item -->
+                            <div>
+                                <div class="flex justify-between items-baseline mb-1">
+                                    <h4 class="font-serif text-xl text-white">A5 Kagoshima Filet Mignon</h4>
+                                    <div class="menu-leader"></div>
+                                    <span class="font-serif text-prime-gold text-lg">Rp 1.950.000</span>
+                                </div>
+                                <p class="text-gray-400 text-sm font-light">200g potongan terlembut, lumer di mulut. Black truffle jus, pommes purée.</p>
+                            </div>
+                            <!-- Menu Item -->
+                            <div>
+                                <div class="flex justify-between items-baseline mb-1">
+                                    <h4 class="font-serif text-xl text-white">45-Day Dry Aged Striploin</h4>
+                                    <div class="menu-leader"></div>
+                                    <span class="font-serif text-prime-gold text-lg">Rp 1.400.000</span>
+                                </div>
+                                <p class="text-gray-400 text-sm font-light">300g USDA Prime, cita rasa nutty dan intense, char-grilled asparagus.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Beverages / Cellar -->
+                    <div class="lg:col-span-2 mt-8">
+                        <h3 class="font-serif text-2xl text-prime-gold mb-8 border-b border-prime-gold/30 pb-2 text-center lg:text-left">Beverages & The Cellar</h3>
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-8">
+                            <div>
+                                <div class="flex justify-between items-baseline mb-1">
+                                    <h4 class="font-serif text-xl text-white">Signature Smoked Old Fashioned</h4>
+                                    <div class="menu-leader"></div>
+                                    <span class="font-serif text-prime-gold text-lg">Rp 210.000</span>
+                                </div>
+                                <p class="text-gray-400 text-sm font-light">Woodford Reserve, maple syrup, angostura bitters, hickory smoke.</p>
+                            </div>
+                            <div>
+                                <div class="flex justify-between items-baseline mb-1">
+                                    <h4 class="font-serif text-xl text-white">Château Margaux 2010</h4>
+                                    <div class="menu-leader"></div>
+                                    <span class="font-serif text-prime-gold text-lg">Rp 35.000.000</span>
+                                </div>
+                                <p class="text-gray-400 text-sm font-light">Premier Grand Cru Classé. Botol (Tanyakan sommelier kami untuk wine pairing lainnya).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-16">
+                    <button class="border border-prime-gold text-prime-gold hover:bg-prime-gold hover:text-prime-black transition duration-300 px-8 py-3 rounded-sm font-serif tracking-wide">
+                        Unduh Menu Lengkap (PDF)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="reservation" class="py-24 bg-prime-black bg-[url('https://www.transparenttextures.com/patterns/dark-matter.png')]">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-prime-dark border border-prime-gold/20 p-8 sm:p-12 shadow-2xl relative">
+                    <!-- Corner ornaments -->
+                    <div class="absolute top-0 left-0 w-4 h-4 border-t border-l border-prime-gold m-2"></div>
+                    <div class="absolute top-0 right-0 w-4 h-4 border-t border-r border-prime-gold m-2"></div>
+                    <div class="absolute bottom-0 left-0 w-4 h-4 border-b border-l border-prime-gold m-2"></div>
+                    <div class="absolute bottom-0 right-0 w-4 h-4 border-b border-r border-prime-gold m-2"></div>
+
+                    <div class="text-center mb-10">
+                        <h2 class="font-serif text-3xl md:text-4xl text-white mb-3">Reservasi <span class="italic text-prime-gold">Meja Anda</span></h2>
+                        <p class="text-gray-400 text-sm">Amankan tempat Anda untuk malam yang tak terlupakan. Kami menyarankan reservasi dilakukan minimal H-1.</p>
+                    </div>
+
+                    <form id="bookingForm" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Date -->
+                            <div>
+                                <label for="date" class="block text-sm font-medium text-prime-gold mb-2">Tanggal</label>
+                                <input type="date" id="date" required
+                                    class="w-full bg-prime-black border border-gray-700 rounded-sm py-3 px-4 text-white focus:outline-none focus:border-prime-gold focus:ring-1 focus:ring-prime-gold transition">
+                            </div>
+                            <!-- Time -->
+                            <div>
+                                <label for="time" class="block text-sm font-medium text-prime-gold mb-2">Waktu</label>
+                                <select id="time" required
+                                    class="w-full bg-prime-black border border-gray-700 rounded-sm py-3 px-4 text-white focus:outline-none focus:border-prime-gold focus:ring-1 focus:ring-prime-gold transition appearance-none">
+                                    <option value="" disabled selected>Pilih Waktu</option>
+                                    <option value="17:00">17:00 (Dinner)</option>
+                                    <option value="18:30">18:30 (Dinner)</option>
+                                    <option value="20:00">20:00 (Dinner)</option>
+                                    <option value="21:30">21:30 (Late Dinner)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Guests -->
+                            <div>
+                                <label for="guests" class="block text-sm font-medium text-prime-gold mb-2">Jumlah Tamu</label>
+                                <input type="number" id="guests" min="1" max="12" placeholder="Contoh: 2" required
+                                    class="w-full bg-prime-black border border-gray-700 rounded-sm py-3 px-4 text-white placeholder-gray-600 focus:outline-none focus:border-prime-gold focus:ring-1 focus:ring-prime-gold transition">
+                            </div>
+                            <!-- Phone -->
+                            <div>
+                                <label for="phone" class="block text-sm font-medium text-prime-gold mb-2">Nomor HP / WhatsApp</label>
+                                <input type="tel" id="phone" placeholder="0812-xxxx-xxxx" required
+                                    class="w-full bg-prime-black border border-gray-700 rounded-sm py-3 px-4 text-white placeholder-gray-600 focus:outline-none focus:border-prime-gold focus:ring-1 focus:ring-prime-gold transition">
+                            </div>
+                        </div>
+
+                        <!-- Name -->
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-prime-gold mb-2">Nama Lengkap</label>
+                            <input type="text" id="name" placeholder="Nama Anda" required
+                                class="w-full bg-prime-black border border-gray-700 rounded-sm py-3 px-4 text-white placeholder-gray-600 focus:outline-none focus:border-prime-gold focus:ring-1 focus:ring-prime-gold transition">
+                        </div>
+
+                        <!-- Special Request -->
+                        <div>
+                            <label for="request" class="block text-sm font-medium text-prime-gold mb-2">Permintaan Khusus (Opsional)</label>
+                            <textarea id="request" rows="3" placeholder="Alergi, Ulang Tahun, Anniversary..."
+                                class="w-full bg-prime-black border border-gray-700 rounded-sm py-3 px-4 text-white placeholder-gray-600 focus:outline-none focus:border-prime-gold focus:ring-1 focus:ring-prime-gold transition resize-none"></textarea>
+                        </div>
+
+                        <div class="pt-4">
+                            <button type="submit" 
+                                class="w-full bg-prime-gold text-prime-black font-serif font-bold text-lg py-4 rounded-sm hover:bg-white transition duration-300 shadow-lg flex justify-center items-center gap-2">
+                                <span>Konfirmasi Reservasi</span>
+                                <i class="fas fa-check-circle hidden" id="submit-icon"></i>
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <!-- Success Message (Hidden by default) -->
+                    <div id="successMessage" class="hidden absolute inset-0 bg-prime-dark/95 backdrop-blur-sm z-10 flex flex-col items-center justify-center text-center p-8 border border-prime-gold/50">
+                        <i class="fas fa-gem text-5xl text-prime-gold mb-4"></i>
+                        <h3 class="font-serif text-2xl text-white mb-2">Terima Kasih, <span id="display-name"></span></h3>
+                        <p class="text-gray-300 mb-6">Permintaan reservasi Anda telah kami terima. Tim kami akan segera menghubungi Anda melalui WhatsApp untuk konfirmasi akhir.</p>
+                        <button id="closeSuccess" class="border border-prime-gold text-prime-gold px-6 py-2 hover:bg-prime-gold hover:text-prime-black transition">Tutup</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-prime-black border-t border-gray-900 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12 text-center md:text-left">
+                
+                <!-- Brand & Desc -->
+                <div>
+                    <h3 class="font-serif text-2xl text-prime-gold mb-4">STEAKHOUSE <span class="italic font-light">Prime</span></h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6">
+                        Mendefinisikan ulang seni menikmati steak. Menyatukan atmosfer elegan dengan kualitas daging tanpa kompromi untuk para penikmat sejati.
+                    </p>
+                    <div class="flex space-x-4 justify-center md:justify-start">
+                        <a href="#" class="text-gray-500 hover:text-prime-gold transition"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="#" class="text-gray-500 hover:text-prime-gold transition"><i class="fab fa-facebook-f text-xl"></i></a>
+                        <a href="#" class="text-gray-500 hover:text-prime-gold transition"><i class="fab fa-twitter text-xl"></i></a>
+                    </div>
+                </div>
+
+                <!-- Info -->
+                <div>
+                    <h4 class="font-serif text-lg text-white mb-6 uppercase tracking-wider">Informasi</h4>
+                    <div class="space-y-4 text-gray-400 text-sm">
+                        <p>
+                            <strong class="text-prime-gold block mb-1">Jam Operasional:</strong>
+                            Senin - Minggu<br>
+                            17:00 - 23:00 WIB
+                        </p>
+                        <p>
+                            <strong class="text-prime-gold block mb-1">Kontak:</strong>
+                            +62 811-2345-6789<br>
+                            reserve@steakhouseprime.com
+                        </p>
+                        <p>
+                            <strong class="text-prime-gold block mb-1">Dress Code:</strong>
+                            Smart Casual
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Location / Map -->
+                <div>
+                    <h4 class="font-serif text-lg text-white mb-6 uppercase tracking-wider">Lokasi Kami</h4>
+                    <p class="text-gray-400 text-sm mb-4">
+                        Jl. Senopati No. 88, Kebayoran Baru<br>
+                        Jakarta Selatan, 12190
+                    </p>
+                    <!-- Simulated Google Maps Widget -->
+                    <div class="w-full h-40 bg-gray-800 rounded-sm relative overflow-hidden group border border-gray-700">
+                        <!-- Map Background Placeholder -->
+                        <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover opacity-40 group-hover:opacity-60 transition duration-500" alt="Map Location">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <a href="#" class="bg-prime-black/80 backdrop-blur text-prime-gold text-xs px-4 py-2 border border-prime-gold/50 rounded-sm hover:bg-prime-gold hover:text-prime-black transition">
+                                <i class="fas fa-map-marker-alt mr-2"></i>Buka di Google Maps
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-900 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-600">
+                <p>&copy; 2026 SteakHouse Prime. All rights reserved.</p>
+                <div class="space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-prime-gold transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-prime-gold transition">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Mobile Menu Toggle
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+                // Change icon
+                const icon = btn.querySelector('i');
+                if(menu.classList.contains('hidden')){
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                } else {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                }
+            });
+
+            // Close mobile menu on link click
+            menu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.add('hidden');
+                    btn.querySelector('i').classList.remove('fa-times');
+                    btn.querySelector('i').classList.add('fa-bars');
+                });
+            });
+
+            // Navbar Background opacity on scroll
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('shadow-lg');
+                    navbar.style.backgroundColor = 'rgba(10, 10, 10, 0.95)';
+                } else {
+                    navbar.classList.remove('shadow-lg');
+                    navbar.style.backgroundColor = 'rgba(10, 10, 10, 0.8)';
+                }
+            });
+
+            // Form Submission Handling
+            const form = document.getElementById('bookingForm');
+            const successModal = document.getElementById('successMessage');
+            const closeSuccessBtn = document.getElementById('closeSuccess');
+            const nameInput = document.getElementById('name');
+            const displayName = document.getElementById('display-name');
+            const submitBtn = form.querySelector('button[type="submit"]');
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Simulate processing
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Memproses...';
+                submitBtn.classList.add('opacity-80', 'cursor-not-allowed');
+                
+                setTimeout(() => {
+                    // Show success state
+                    displayName.textContent = nameInput.value.split(' ')[0]; // Show first name
+                    successModal.classList.remove('hidden');
+                    
+                    // Reset form and button
+                    form.reset();
+                    submitBtn.innerHTML = '<span>Konfirmasi Reservasi</span>';
+                    submitBtn.classList.remove('opacity-80', 'cursor-not-allowed');
+                }, 1500);
+            });
+
+            closeSuccessBtn.addEventListener('click', () => {
+                successModal.classList.add('hidden');
+            });
+
+            // Set minimum date for date picker to today
+            const dateInput = document.getElementById('date');
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.setAttribute('min', today);
+        });
+    </script>
+</body>
+</html>
